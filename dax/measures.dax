@@ -1,0 +1,8 @@
+Total Sales = SUM(fact_loss[sales_gbp])
+Total Stock Loss = SUM(fact_loss[stock_loss_gbp])
+Loss % of Sales = DIVIDE([Total Stock Loss],[Total Sales])
+Total Damages = SUM(fact_loss[damages_gbp])
+Audit Exceptions = SUM(fact_loss[audit_exceptions])
+Open Investigations = CALCULATE(COUNTROWS(fact_loss),fact_loss[investigation_status]="Open")
+Avg Days Open = AVERAGE(fact_loss[days_open])
+Loss % LY = CALCULATE([Loss % of Sales],SAMEPERIODLASTYEAR(dim_date[date]))
